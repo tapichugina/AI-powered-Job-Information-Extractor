@@ -1,0 +1,33 @@
+from openai import OpenAI
+
+from app.config import get_settings
+from app.schemas import Job_Information, JobRequest
+from app.prompts import system_prompt
+
+
+settings = get_settings()
+
+client = OpenAI(
+    api_key=settings.openai_api_key.get_secret_value(),
+    timeout=settings.openai_timeout,
+    max_retries=settings.openai_max_retries
+)
+
+
+def extract_job_information(vacancy):
+    response = client.responses.parse(
+        model=settings.openai_model,
+        input=[
+            {
+                "role": "system",
+                "content": system_prompt
+            },
+            {
+                "role": "user",
+                "content": vacancy,
+            }
+        ],
+        text_format=Job_Information
+    )
+
+    return response.output_parsed
