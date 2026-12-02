@@ -1,0 +1,761 @@
+{
+  "summary": {
+    "total_examples": 14,
+    "successful_examples": 14,
+    "failed_examples": 0,
+    "success_rate": 1.0,
+    "job_title_accuracy": 1.0,
+    "vacancy_language_accuracy": 0.9285714285714286,
+    "company_accuracy": 1.0,
+    "salary_accuracy": 0.5,
+    "location_precision": 0.9642857142857143,
+    "location_recall": 0.9523809523809523,
+    "location_f1": 0.9571428571428572,
+    "work_mode_precision": 1.0,
+    "work_mode_recall": 1.0,
+    "work_mode_f1": 1.0,
+    "employment_type_precision": 1.0,
+    "employment_type_recall": 1.0,
+    "employment_type_f1": 1.0,
+    "mean_latency_seconds": 2.1900948754295575
+  },
+  "results": [
+    {
+      "id": 1,
+      "status": "success",
+      "prediction": {
+        "job_title": "AI Architect (m/w/d) | Machine Learning & Agentic AI",
+        "vacancy_language": "de",
+        "company": "Arvato Systems GmbH",
+        "location": [
+          "Gütersloh",
+          "Köln"
+        ],
+        "work_mode": [
+          "on-site",
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": "€66,000 - €91,000 per year (estimated for full-time)"
+      },
+      "expected": {
+        "job_title": "AI Architect (m/w/d) | Machine Learning & Agentic AI",
+        "vacancy_language": "de",
+        "company": "Arvato Systems GmbH",
+        "location": [
+          "Gütersloh",
+          "Köln"
+        ],
+        "work_mode": [
+          "on-site",
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": "€66,000 - €91,000/year (estimated for full-time)"
+      },
+      "scores": {
+        "job_title_accuracy": 1.0,
+        "vacancy_language_accuracy": 1.0,
+        "company_accuracy": 1.0,
+        "salary_accuracy": 0.0,
+        "location_precision": 1.0,
+        "location_recall": 1.0,
+        "location_f1": 1.0,
+        "work_mode_precision": 1.0,
+        "work_mode_recall": 1.0,
+        "work_mode_f1": 1.0,
+        "employment_type_precision": 1.0,
+        "employment_type_recall": 1.0,
+        "employment_type_f1": 1.0
+      },
+      "latency_seconds": 3.472557134984527
+    },
+    {
+      "id": 2,
+      "status": "success",
+      "prediction": {
+        "job_title": "AI Engineer (m/w/d)",
+        "vacancy_language": "de",
+        "company": "abcfinance GmbH",
+        "location": [
+          "Köln"
+        ],
+        "work_mode": [
+          "on-site",
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": "€57,000 - €77,000 per year (estimated for full-time)"
+      },
+      "expected": {
+        "job_title": "AI Engineer (m/w/d)",
+        "vacancy_language": "de",
+        "company": "abcfinance GmbH",
+        "location": [
+          "Köln"
+        ],
+        "work_mode": [
+          "on-site",
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": "€57,000 - €77,000/year (estimated for full-time)"
+      },
+      "scores": {
+        "job_title_accuracy": 1.0,
+        "vacancy_language_accuracy": 1.0,
+        "company_accuracy": 1.0,
+        "salary_accuracy": 0.0,
+        "location_precision": 1.0,
+        "location_recall": 1.0,
+        "location_f1": 1.0,
+        "work_mode_precision": 1.0,
+        "work_mode_recall": 1.0,
+        "work_mode_f1": 1.0,
+        "employment_type_precision": 1.0,
+        "employment_type_recall": 1.0,
+        "employment_type_f1": 1.0
+      },
+      "latency_seconds": 1.834836765017826
+    },
+    {
+      "id": 3,
+      "status": "success",
+      "prediction": {
+        "job_title": "AI Engineer – Schwerpunkt Automatisierung",
+        "vacancy_language": "de",
+        "company": "HDI AG",
+        "location": [
+          "Hilden"
+        ],
+        "work_mode": [
+          "on-site",
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time",
+          "part-time"
+        ],
+        "salary": "€61,000 - €82,000 per year (estimated for full-time)"
+      },
+      "expected": {
+        "job_title": "AI Engineer – Schwerpunkt Automatisierung",
+        "vacancy_language": "de",
+        "company": "HDI AG",
+        "location": [
+          "Hilden"
+        ],
+        "work_mode": [
+          "on-site",
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time",
+          "part-time"
+        ],
+        "salary": "€61,000 - €82,000/year (estimated for full-time)"
+      },
+      "scores": {
+        "job_title_accuracy": 1.0,
+        "vacancy_language_accuracy": 1.0,
+        "company_accuracy": 1.0,
+        "salary_accuracy": 0.0,
+        "location_precision": 1.0,
+        "location_recall": 1.0,
+        "location_f1": 1.0,
+        "work_mode_precision": 1.0,
+        "work_mode_recall": 1.0,
+        "work_mode_f1": 1.0,
+        "employment_type_precision": 1.0,
+        "employment_type_recall": 1.0,
+        "employment_type_f1": 1.0
+      },
+      "latency_seconds": 1.8193284249864519
+    },
+    {
+      "id": 4,
+      "status": "success",
+      "prediction": {
+        "job_title": "AI Consultant (m/w/d) - KI Berater",
+        "vacancy_language": "de",
+        "company": "Ratbacher GmbH",
+        "location": [
+          "Düsseldorf",
+          "Köln",
+          "Münster",
+          "Dortmund"
+        ],
+        "work_mode": [
+          "on-site",
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": "€57,000 - €78,000 per year (estimated for full-time)"
+      },
+      "expected": {
+        "job_title": "AI Consultant (m/w/d) - KI Berater",
+        "vacancy_language": "de",
+        "company": "Ratbacher GmbH",
+        "location": [
+          "Düsseldorf",
+          "Köln",
+          "Münster",
+          "Dortmund"
+        ],
+        "work_mode": [
+          "on-site",
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": "€57,000 - €78,000/year (estimated for full-time)"
+      },
+      "scores": {
+        "job_title_accuracy": 1.0,
+        "vacancy_language_accuracy": 1.0,
+        "company_accuracy": 1.0,
+        "salary_accuracy": 0.0,
+        "location_precision": 1.0,
+        "location_recall": 1.0,
+        "location_f1": 1.0,
+        "work_mode_precision": 1.0,
+        "work_mode_recall": 1.0,
+        "work_mode_f1": 1.0,
+        "employment_type_precision": 1.0,
+        "employment_type_recall": 1.0,
+        "employment_type_f1": 1.0
+      },
+      "latency_seconds": 3.090706594986841
+    },
+    {
+      "id": 5,
+      "status": "success",
+      "prediction": {
+        "job_title": "AI Strategy & Implementation Manager (m/w/d)",
+        "vacancy_language": "de",
+        "company": "telent GmbH",
+        "location": [
+          "Backnang / Fellbach (bei Stuttgart)",
+          "Teltow (bei Berlin)"
+        ],
+        "work_mode": [],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": "€60,000 - €95,000 per year (estimated for full-time)"
+      },
+      "expected": {
+        "job_title": "AI Strategy & Implementation Manager (m/w/d)",
+        "vacancy_language": "de",
+        "company": "telent GmbH",
+        "location": [
+          "Backnang",
+          "Fellbach (bei Stuttgart)",
+          "Teltow (bei Berlin)"
+        ],
+        "work_mode": [],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": "€60,000 - €95,000/year (estimated for full-time)"
+      },
+      "scores": {
+        "job_title_accuracy": 1.0,
+        "vacancy_language_accuracy": 1.0,
+        "company_accuracy": 1.0,
+        "salary_accuracy": 0.0,
+        "location_precision": 0.5,
+        "location_recall": 0.3333333333333333,
+        "location_f1": 0.4,
+        "work_mode_precision": 1.0,
+        "work_mode_recall": 1.0,
+        "work_mode_f1": 1.0,
+        "employment_type_precision": 1.0,
+        "employment_type_recall": 1.0,
+        "employment_type_f1": 1.0
+      },
+      "latency_seconds": 1.9989334749989212
+    },
+    {
+      "id": 6,
+      "status": "success",
+      "prediction": {
+        "job_title": "AI Portfolio & Value Manager (w/m/d) - AI Impact Accelerator",
+        "vacancy_language": "de",
+        "company": "MAN Truck & Bus Group",
+        "location": [
+          "München"
+        ],
+        "work_mode": [],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": null
+      },
+      "expected": {
+        "job_title": "AI Portfolio & Value Manager (w/m/d) - AI Impact Accelerator",
+        "vacancy_language": "de",
+        "company": "MAN Truck & Bus Group",
+        "location": [
+          "München"
+        ],
+        "work_mode": [],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": null
+      },
+      "scores": {
+        "job_title_accuracy": 1.0,
+        "vacancy_language_accuracy": 1.0,
+        "company_accuracy": 1.0,
+        "salary_accuracy": 1.0,
+        "location_precision": 1.0,
+        "location_recall": 1.0,
+        "location_f1": 1.0,
+        "work_mode_precision": 1.0,
+        "work_mode_recall": 1.0,
+        "work_mode_f1": 1.0,
+        "employment_type_precision": 1.0,
+        "employment_type_recall": 1.0,
+        "employment_type_f1": 1.0
+      },
+      "latency_seconds": 2.1715230850386433
+    },
+    {
+      "id": 7,
+      "status": "success",
+      "prediction": {
+        "job_title": "AI-Transformationsmanager (m/f/d)",
+        "vacancy_language": "de",
+        "company": "TOI TOI & DIXI Group GmbH",
+        "location": [
+          "Düsseldorf"
+        ],
+        "work_mode": [
+          "on-site",
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": "€50,000 - €70,000 per year (estimated for full-time)"
+      },
+      "expected": {
+        "job_title": "AI-Transformationsmanager (m/f/d)",
+        "vacancy_language": "de",
+        "company": "TOI TOI & DIXI Group GmbH",
+        "location": [
+          "Düsseldorf"
+        ],
+        "work_mode": [
+          "on-site",
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": "€50,000 - €70,000/year (estimated for full-time)"
+      },
+      "scores": {
+        "job_title_accuracy": 1.0,
+        "vacancy_language_accuracy": 1.0,
+        "company_accuracy": 1.0,
+        "salary_accuracy": 0.0,
+        "location_precision": 1.0,
+        "location_recall": 1.0,
+        "location_f1": 1.0,
+        "work_mode_precision": 1.0,
+        "work_mode_recall": 1.0,
+        "work_mode_f1": 1.0,
+        "employment_type_precision": 1.0,
+        "employment_type_recall": 1.0,
+        "employment_type_f1": 1.0
+      },
+      "latency_seconds": 2.96294078102801
+    },
+    {
+      "id": 8,
+      "status": "success",
+      "prediction": {
+        "job_title": "Experte (w/m/d) Contact Center AI (Conversational AI & Agentic AI)",
+        "vacancy_language": "de",
+        "company": "Kassenärztliche Vereinigung Nordrhein",
+        "location": [
+          "Köln"
+        ],
+        "work_mode": [
+          "on-site",
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time",
+          "part-time"
+        ],
+        "salary": "€52,000 - €71,000 per year (estimated for full-time)"
+      },
+      "expected": {
+        "job_title": "Experte (w/m/d) Contact Center AI (Conversational AI & Agentic AI)",
+        "vacancy_language": "de",
+        "company": "Kassenärztliche Vereinigung Nordrhein",
+        "location": [
+          "Köln"
+        ],
+        "work_mode": [
+          "on-site",
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time",
+          "part-time"
+        ],
+        "salary": "€52,000 - €71,000/year (estimated for full-time)"
+      },
+      "scores": {
+        "job_title_accuracy": 1.0,
+        "vacancy_language_accuracy": 1.0,
+        "company_accuracy": 1.0,
+        "salary_accuracy": 0.0,
+        "location_precision": 1.0,
+        "location_recall": 1.0,
+        "location_f1": 1.0,
+        "work_mode_precision": 1.0,
+        "work_mode_recall": 1.0,
+        "work_mode_f1": 1.0,
+        "employment_type_precision": 1.0,
+        "employment_type_recall": 1.0,
+        "employment_type_f1": 1.0
+      },
+      "latency_seconds": 1.8169449060223997
+    },
+    {
+      "id": 9,
+      "status": "success",
+      "prediction": {
+        "job_title": "EY-Parthenon Berater AI Transformation - Strategy and Transactions (w/m/d)",
+        "vacancy_language": "de",
+        "company": "EY-Parthenon",
+        "location": [
+          "Berlin",
+          "Hamburg",
+          "Stuttgart",
+          "München",
+          "Frankfurt/Main",
+          "Düsseldorf"
+        ],
+        "work_mode": [],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": null
+      },
+      "expected": {
+        "job_title": "EY-Parthenon Berater AI Transformation - Strategy and Transactions (w/m/d)",
+        "vacancy_language": "de",
+        "company": "EY-Parthenon",
+        "location": [
+          "Berlin",
+          "Hamburg",
+          "Stuttgart",
+          "München",
+          "Frankfurt/Main",
+          "Düsseldorf"
+        ],
+        "work_mode": [],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": null
+      },
+      "scores": {
+        "job_title_accuracy": 1.0,
+        "vacancy_language_accuracy": 1.0,
+        "company_accuracy": 1.0,
+        "salary_accuracy": 1.0,
+        "location_precision": 1.0,
+        "location_recall": 1.0,
+        "location_f1": 1.0,
+        "work_mode_precision": 1.0,
+        "work_mode_recall": 1.0,
+        "work_mode_f1": 1.0,
+        "employment_type_precision": 1.0,
+        "employment_type_recall": 1.0,
+        "employment_type_f1": 1.0
+      },
+      "latency_seconds": 1.8996550199808553
+    },
+    {
+      "id": 10,
+      "status": "success",
+      "prediction": {
+        "job_title": "AI Technology & Adoption Manager (w/m/d)",
+        "vacancy_language": "de",
+        "company": "Drees & Sommer SE",
+        "location": [
+          "Stuttgart",
+          "Hamburg",
+          "Berlin",
+          "Leipzig",
+          "Köln",
+          "Düsseldorf",
+          "Frankfurt am Main",
+          "München"
+        ],
+        "work_mode": [
+          "on-site",
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": null
+      },
+      "expected": {
+        "job_title": "AI Technology & Adoption Manager (w/m/d)",
+        "vacancy_language": "de",
+        "company": "Drees & Sommer SE",
+        "location": [
+          "Stuttgart",
+          "Hamburg",
+          "Berlin",
+          "Leipzig",
+          "Köln",
+          "Düsseldorf",
+          "Frankfurt am Main",
+          "München"
+        ],
+        "work_mode": [
+          "on-site",
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": null
+      },
+      "scores": {
+        "job_title_accuracy": 1.0,
+        "vacancy_language_accuracy": 1.0,
+        "company_accuracy": 1.0,
+        "salary_accuracy": 1.0,
+        "location_precision": 1.0,
+        "location_recall": 1.0,
+        "location_f1": 1.0,
+        "work_mode_precision": 1.0,
+        "work_mode_recall": 1.0,
+        "work_mode_f1": 1.0,
+        "employment_type_precision": 1.0,
+        "employment_type_recall": 1.0,
+        "employment_type_f1": 1.0
+      },
+      "latency_seconds": 2.0970735879964195
+    },
+    {
+      "id": 11,
+      "status": "success",
+      "prediction": {
+        "job_title": "Data Scientist AI (d/f/m)",
+        "vacancy_language": "en",
+        "company": "DHL Data & AI",
+        "location": [
+          "Bonn, North Rhine-Westphalia, Germany"
+        ],
+        "work_mode": [
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": null
+      },
+      "expected": {
+        "job_title": "Data Scientist AI (d/f/m)",
+        "vacancy_language": "en",
+        "company": "DHL Data & AI",
+        "location": [
+          "Bonn, North Rhine-Westphalia, Germany"
+        ],
+        "work_mode": [
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": null
+      },
+      "scores": {
+        "job_title_accuracy": 1.0,
+        "vacancy_language_accuracy": 1.0,
+        "company_accuracy": 1.0,
+        "salary_accuracy": 1.0,
+        "location_precision": 1.0,
+        "location_recall": 1.0,
+        "location_f1": 1.0,
+        "work_mode_precision": 1.0,
+        "work_mode_recall": 1.0,
+        "work_mode_f1": 1.0,
+        "employment_type_precision": 1.0,
+        "employment_type_recall": 1.0,
+        "employment_type_f1": 1.0
+      },
+      "latency_seconds": 1.815942675981205
+    },
+    {
+      "id": 12,
+      "status": "success",
+      "prediction": {
+        "job_title": "Machine Learning Engineer (m/w/d) – Industrial AI",
+        "vacancy_language": "en",
+        "company": null,
+        "location": [
+          "Herzogenrath, North Rhine-Westphalia, Germany"
+        ],
+        "work_mode": [
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": null
+      },
+      "expected": {
+        "job_title": "Machine Learning Engineer (m/w/d) – Industrial AI",
+        "vacancy_language": "en",
+        "company": null,
+        "location": [
+          "Herzogenrath, North Rhine-Westphalia, Germany"
+        ],
+        "work_mode": [
+          "hybrid"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": null
+      },
+      "scores": {
+        "job_title_accuracy": 1.0,
+        "vacancy_language_accuracy": 1.0,
+        "company_accuracy": 1.0,
+        "salary_accuracy": 1.0,
+        "location_precision": 1.0,
+        "location_recall": 1.0,
+        "location_f1": 1.0,
+        "work_mode_precision": 1.0,
+        "work_mode_recall": 1.0,
+        "work_mode_f1": 1.0,
+        "employment_type_precision": 1.0,
+        "employment_type_recall": 1.0,
+        "employment_type_f1": 1.0
+      },
+      "latency_seconds": 2.0029282919713296
+    },
+    {
+      "id": 13,
+      "status": "success",
+      "prediction": {
+        "job_title": "Softwaredeveloper AI-based Imageprocessing (m/w/d)",
+        "vacancy_language": "en",
+        "company": "Rheinmetall",
+        "location": [
+          "Brunswick, Lower Saxony, Germany"
+        ],
+        "work_mode": [
+          "on-site"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": null
+      },
+      "expected": {
+        "job_title": "Softwaredeveloper AI-based Imageprocessing (m/w/d)",
+        "vacancy_language": "en",
+        "company": "Rheinmetall",
+        "location": [
+          "Brunswick, Lower Saxony, Germany"
+        ],
+        "work_mode": [
+          "on-site"
+        ],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": null
+      },
+      "scores": {
+        "job_title_accuracy": 1.0,
+        "vacancy_language_accuracy": 1.0,
+        "company_accuracy": 1.0,
+        "salary_accuracy": 1.0,
+        "location_precision": 1.0,
+        "location_recall": 1.0,
+        "location_f1": 1.0,
+        "work_mode_precision": 1.0,
+        "work_mode_recall": 1.0,
+        "work_mode_f1": 1.0,
+        "employment_type_precision": 1.0,
+        "employment_type_recall": 1.0,
+        "employment_type_f1": 1.0
+      },
+      "latency_seconds": 1.9260245140176266
+    },
+    {
+      "id": 14,
+      "status": "success",
+      "prediction": {
+        "job_title": "AI Engineer (m/w/d)",
+        "vacancy_language": "de-en",
+        "company": "Dräger",
+        "location": [
+          "Lübeck, Schleswig-Holstein, Germany"
+        ],
+        "work_mode": [],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": null
+      },
+      "expected": {
+        "job_title": "AI Engineer (m/w/d)",
+        "vacancy_language": "en",
+        "company": "Dräger",
+        "location": [
+          "Lübeck, Schleswig-Holstein, Germany"
+        ],
+        "work_mode": [],
+        "employment_type": [
+          "full-time"
+        ],
+        "salary": null
+      },
+      "scores": {
+        "job_title_accuracy": 1.0,
+        "vacancy_language_accuracy": 0.0,
+        "company_accuracy": 1.0,
+        "salary_accuracy": 1.0,
+        "location_precision": 1.0,
+        "location_recall": 1.0,
+        "location_f1": 1.0,
+        "work_mode_precision": 1.0,
+        "work_mode_recall": 1.0,
+        "work_mode_f1": 1.0,
+        "employment_type_precision": 1.0,
+        "employment_type_recall": 1.0,
+        "employment_type_f1": 1.0
+      },
+      "latency_seconds": 1.7519329990027472
+    }
+  ]
+}

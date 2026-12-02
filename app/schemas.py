@@ -30,9 +30,13 @@ class Job_Information(BaseModel):
     location: list[str] = Field(
         description="Job locations in source order. Use an empty list if absent."
     )
-    work_mode: list[str]| None = Field(
-        description="Explicitly supported work arrangement. Use null if unspecified."
+    work_mode: list[str]= Field(
+        description="Explicitly supported work arrangement .Use an empty list if absent."
     )
+    employment_type:list[str]= Field(
+        description="Explicitly supported employment type.Use an empty list if absent."
+        )
+    
     salary: str | None = Field(
         description=(
             "Salary in English, preserving the stated amount or range, currency, "

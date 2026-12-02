@@ -32,5 +32,9 @@ Extract general information from one German or English job advertisement. Use on
     If the text mentions neither, return [].
 - salary: Return one English string preserving the amount or range, currency, pay period and any qualifiers given. For example, "bis zu 65.000 € brutto pro Jahr" becomes "up to €65,000 gross per year".
 
-Use null for missing values and [] for missing locations. Return JSON only.
+Use null for missing values and [] for missing locations.
+For list fields (location, work_mode, employment_type), return an empty list [] if no relevant information isexplicitly provided in the vacancy text. Never return null
+for these fields.
+
+Return JSON only.
 """
