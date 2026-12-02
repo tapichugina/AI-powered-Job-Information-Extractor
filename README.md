@@ -161,3 +161,13 @@ Run tests with detailed output:
 ```bash
 poetry run python -m pytest -v
 ```
+
+## Evaluation Strategy
+
+The evaluation pipeline uses deterministic, field-specific metrics to compare LLM predictions against manually annotated ground-truth data.
+
+- **Exact match:** Used for `vacancy_language`. The predicted value must exactly match the expected value.
+- **Normalized match:** Used for `job_title`, `company`, and `salary`. Values are compared after whitespace normalization to avoid penalizing insignificant formatting differences.
+- **Set-based metrics (Precision, Recall, F1):** Used for `location`, `work_mode`, and `employment_type`. These metrics measure extraction correctness and completeness, allow partial matches, and ignore element order.
+- **Success rate:** Measures the proportion of successfully extracted and evaluated examples.
+- **Mean latency:** Measures the average processing time per example.
