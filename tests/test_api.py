@@ -41,10 +41,13 @@ def test_successful_extraction():
         "vacancy_language": "en",
         "company": None,
         "location": ["Kiel"],
-        "work_mode": None,
-        "salary": None
-    }
-
+        "work_mode": [],
+        "employment_type": [],
+        "salary_min_amount": 85000,
+        "salary_max_amount": 85000,
+        "salary_currency": "EUR",
+        "salary_period": "year",
+        }
     with patch(
         "app.main.extract_job_information",
         return_value=mock_result

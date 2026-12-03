@@ -36,11 +36,32 @@ class Job_Information(BaseModel):
     employment_type:list[str]= Field(
         description="Explicitly supported employment type.Use an empty list if absent."
         )
-    
-    salary: str | None = Field(
+
+    salary_min_amount: float | None = Field(
+        description=("Lower bound of the stated salary range." 
+                     "For a fixed salary, use the stated amount. "
+                     "Use null if no lower bound is stated."
+        )
+    )
+
+    salary_max_amount: float | None = Field(
+        description=("Upper bound of the stated salary range. "
+            "For a fixed salary, use the stated amount. "
+            "Use null if no upper bound is stated."
+        )
+    )
+
+    salary_currency: str | None = Field(
+        description=( "Explicitly stated salary currency as an ISO 4217 code, "
+                     "such as EUR, USD or GBP. Use null if absent."
+                    )
+    )
+
+    salary_period: Literal["year", "month", "hour", "week", "day"] | None = Field(
         description=(
-            "Salary in English, preserving the stated amount or range, currency, "
-            "pay period, and qualifiers such as 'gross' or 'up to'. Use null if absent."
+            "Explicitly stated salary payment period. "
+            "Do not infer or convert the payment period. "
+            "Use null if absent."
         )
     )
 

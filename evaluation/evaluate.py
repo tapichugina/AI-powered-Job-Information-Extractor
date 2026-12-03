@@ -8,7 +8,14 @@ import traceback
 
 import time
 
-def evaluate_prediction(prediction: dict,expected: dict):
+SALARY_FIELDS = [
+    "salary_min_amount",
+    "salary_max_amount",
+    "salary_currency",
+    "salary_period"
+]
+
+def evaluate_prediction(prediction: dict, expected: dict) -> dict:
     scores = {
         "job_title_accuracy": normalized_exact_match(
             prediction["job_title"],
@@ -21,18 +28,30 @@ def evaluate_prediction(prediction: dict,expected: dict):
         "company_accuracy": normalized_exact_match(
             prediction["company"],
             expected["company"]
-        ),
-        "salary_accuracy": normalized_exact_match(
-            prediction["salary"],
-            expected["salary"]
         )
     }
 
-    for field in ["location","work_mode","employment_type"]:
-        metrics = list_metrics(prediction[field],expected[field])
+    # Evaluate list fields
+    for field in ["location", "work_mode", "employment_type"]:
+        metrics = list_metrics(prediction[field], expected[field])
 
         for metric_name, value in metrics.items():
             scores[f"{field}_{metric_name}"] = value
+
+    # Evaluate individual salary fields
+    for field in SALARY_FIELDS:
+        scores[f"{field}_accuracy"] = exact_match(
+            prediction[field],
+            expected[field]
+        )
+
+    # Evaluate overall salary correctness
+    scores["salary_accuracy"] = float(
+        all(
+            scores[f"{field}_accuracy"] == 1.0
+            for field in SALARY_FIELDS
+        )
+    )
 
     return scores
 
@@ -125,11 +144,11 @@ def save_results(results: list[dict], summary: dict, path: str | Path) -> None:
         )
 
 def main():
-    dataset = load_dataset("evaluation/datasets/jobs_eval_v1.jsonl")
+    dataset = load_dataset("evaluation/datasets/jobs_eval_v2.jsonl")
     results = evaluate_dataset(dataset)
     summary = aggregate_metrics(results)
 
-    save_results(results,summary,"evaluation/results/baseline_v1.json")
+    save_results(results,summary,"evaluation/results/baseline_v2.json")
 
     print(json.dumps(summary,indent=2,ensure_ascii=False))
 

@@ -2,7 +2,7 @@ from openai import OpenAI
 
 from app.config import get_settings
 from app.schemas import Job_Information, JobRequest
-from app.prompts import system_prompt
+from app.prompts_v2 import system_prompt
 
 
 settings = get_settings()
