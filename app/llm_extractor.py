@@ -3,6 +3,7 @@ from openai import OpenAI
 from app.config import get_settings
 from app.schemas import Job_Information, JobRequest
 from app.prompts_v2 import system_prompt
+import mlflow
 
 
 settings = get_settings()
@@ -13,10 +14,11 @@ client = OpenAI(
     max_retries=settings.openai_max_retries
 )
 
+@mlflow.trace
+def extract_job_information(vacancy,model=settings.openai_model):
 
-def extract_job_information(vacancy):
     response = client.responses.parse(
-        model=settings.openai_model,
+        model=model,
         input=[
             {
                 "role": "system",

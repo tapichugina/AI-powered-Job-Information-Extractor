@@ -18,6 +18,10 @@ class Settings(BaseSettings):
     openai_timeout: float = Field(default=30.0, gt=0)
     openai_max_retries: int = Field(default=2, ge=0)
 
+    # MLflow settings
+    mlflow_tracking_uri: str = "http://127.0.0.1:5000"
+    mlflow_experiment_name: str = "job-information-extraction"
+
     # Configuration
     model_config = SettingsConfigDict(
         env_file=Path(__file__).resolve().parents[1] / ".env",

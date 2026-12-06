@@ -1,0 +1,85 @@
+from statistics import mean
+import mlflow
+
+
+import mlflow
+import pandas as pd
+
+
+def collect_trace_records(run_id: str) -> pd.DataFrame:
+
+    traces = mlflow.search_traces(
+        run_id=run_id,
+        return_type="list",
+        max_results=None
+    )
+
+    records = []
+
+    for trace in traces:
+
+        usage = trace.info.token_usage or {}
+        cost = getattr(trace.info, "cost", None) or {}
+
+        records.append({
+            "trace_id": trace.info.trace_id,
+            "input_tokens": usage.get("input_tokens"),
+            "output_tokens": usage.get("output_tokens"),
+            "total_tokens": usage.get("total_tokens"),
+            "cost_usd": cost.get("total_cost"),
+            "latency_seconds": (
+                trace.info.execution_time_ms / 1000
+                if trace.info.execution_time_ms is not None
+                else None
+            )
+        })
+
+    return pd.DataFrame(records)
+
+
+def aggregate_operational_metrics(records: pd.DataFrame) -> dict:
+    
+    trace_count = len(records)
+
+    metrics = {
+        "trace_count": trace_count
+    }
+
+    if trace_count == 0:
+        return metrics
+
+    metrics["token_usage_coverage"]=records["total_tokens"].notna().mean()
+    metrics["cost_coverage"]=records["cost_usd"].notna().mean()
+
+
+    # Token consumption
+    for column in ["input_tokens","output_tokens","total_tokens"]:
+        values = records[column].dropna()
+
+        if not values.empty:
+            metrics[f"total_{column}"] = float(values.sum())
+            metrics[f"mean_{column}"] = float(values.mean())
+
+    # Cost
+    costs = records["cost_usd"].dropna()
+    if not costs.empty:
+        metrics["total_cost_usd"] = float(costs.sum())
+        metrics["mean_cost_usd"] = float(costs.mean())
+
+    # Latency
+    latencies = records["latency_seconds"].dropna()
+
+    if not latencies.empty:
+        metrics["mean_trace_latency_seconds"] = float(
+            latencies.mean()
+        )
+
+    return metrics
+
+
+def evaluate_operational_metrics(run_id: str):
+
+    records = collect_trace_records(run_id)
+    metrics = aggregate_operational_metrics(records)
+
+    return metrics, records

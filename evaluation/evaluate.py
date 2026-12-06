@@ -1,11 +1,13 @@
 from evaluation.dataset import load_dataset
 from evaluation.metrics import exact_match, normalized_exact_match, list_metrics
+from evaluation.operational_metrics import evaluate_operational_metrics
 from app.llm_extractor import extract_job_information
 import json
 from pathlib import Path
 from statistics import mean
 import traceback
-
+import mlflow
+from app.config import get_settings
 import time
 
 SALARY_FIELDS = [
@@ -14,6 +16,8 @@ SALARY_FIELDS = [
     "salary_currency",
     "salary_period"
 ]
+
+settings = get_settings()
 
 def evaluate_prediction(prediction: dict, expected: dict) -> dict:
     scores = {
@@ -57,7 +61,7 @@ def evaluate_prediction(prediction: dict, expected: dict) -> dict:
 
 
 
-def evaluate_dataset(dataset: list[dict]) -> list[dict]:
+def evaluate_dataset(dataset: list[dict],model) -> list[dict]:
 
     results = []
 
@@ -66,9 +70,9 @@ def evaluate_dataset(dataset: list[dict]) -> list[dict]:
         start = time.perf_counter()
 
         try:
-            result = extract_job_information(example["inputs"]["text"])
+            result = extract_job_information(example["inputs"]["text"],model)
             prediction = result.model_dump()
-            latency = time.perf_counter() - start
+
 
             scores = evaluate_prediction(prediction,example["expected_response"])
 
@@ -77,8 +81,7 @@ def evaluate_dataset(dataset: list[dict]) -> list[dict]:
                 "status": "success",
                 "prediction": prediction,
                 "expected": example["expected_response"],
-                "scores": scores,
-                "latency_seconds": latency
+                "scores": scores
             })
 
         except Exception as exc:
@@ -89,7 +92,6 @@ def evaluate_dataset(dataset: list[dict]) -> list[dict]:
                 "error": str(exc),
                 "vacancy_text": example["inputs"]["text"],
                 "expected_response":example["expected_response"],
-                "latency_seconds": time.perf_counter() - start,
                 "traceback": traceback.format_exc()
             })
 
@@ -121,8 +123,6 @@ def aggregate_metrics(results: list[dict]) -> dict:
     for metric in metric_names:
         summary[metric] = mean(result["scores"][metric] for result in successful)
 
-    summary["mean_latency_seconds"] = mean(result["latency_seconds"]for result in successful)
-
     return summary
 
 
@@ -143,14 +143,95 @@ def save_results(results: list[dict], summary: dict, path: str | Path) -> None:
             ensure_ascii=False
         )
 
+def run_one_experiment(model,dataset_path,prompt_path,run_name, benchmark_id=None):
+    dataset = load_dataset(dataset_path)
+
+    
+    mlflow.set_tracking_uri(settings.mlflow_tracking_uri)
+    mlflow.set_experiment(settings.mlflow_experiment_name)
+    # Enable automatic LLM tracing
+    mlflow.openai.autolog()
+    
+    with mlflow.start_run(run_name=run_name):
+        if benchmark_id is not None:
+            mlflow.set_tag("benchmark_id", benchmark_id)
+    
+        # 1. Log experiment configuration
+        mlflow.log_params({
+            "model": model,
+            "prompt_version":Path(prompt_path).name,
+            "dataset_version":Path(dataset_path).name,
+            "dataset_size": len(dataset),
+            })
+    
+        # 2. Execute evaluation
+        results = evaluate_dataset(dataset,model)
+    
+        # 3. Aggregate metrics
+        summary = aggregate_metrics(results)
+    
+         # 4. Log metrics
+        mlflow.log_metrics({
+                key: value
+                for key, value in summary.items()
+                if isinstance(value, (int, float))
+            })
+    
+        # 5. Log evaluation report
+        mlflow.log_dict(
+                {
+                    "summary": summary,
+                    "results": results
+                },
+                "evaluation/report.json"
+            )
+    
+            # 6. Log evaluation dataset
+        mlflow.log_artifact(
+                dataset_path,
+                artifact_path="dataset"
+            )
+    
+        # 7. Log used prompt
+        mlflow.log_artifact(
+                prompt_path,
+                artifact_path="prompt"
+            )
+    
+    
+        # 8. Ensure pending traces are exported
+        mlflow.flush_trace_async_logging()
+        run_id = mlflow.active_run().info.run_id
+    
+        # 9. Evaluate operational metrics
+        operational_metrics, records = (
+                evaluate_operational_metrics(run_id)
+            )
+    
+        # 10. Log operational metrics
+        mlflow.log_metrics(operational_metrics)
+    
+        # 11. Log detailed operational report
+        mlflow.log_text(
+                records.to_json(orient="records", indent=2),
+                "evaluation/operational_report.json"
+        )
+
+        save_results(results,summary,f"evaluation/results/{run_name}_summary.json")
+        print(json.dumps(summary,indent=2,ensure_ascii=False))
+
+        return run_id
+    
+
+
+
+
 def main():
-    dataset = load_dataset("evaluation/datasets/jobs_eval_v2.jsonl")
-    results = evaluate_dataset(dataset)
-    summary = aggregate_metrics(results)
-
-    save_results(results,summary,"evaluation/results/baseline_v2.json")
-
-    print(json.dumps(summary,indent=2,ensure_ascii=False))
+    model="gpt-4.1-mini"
+    prompt_path="app/prompts_v3.py"
+    dataset_path="evaluation/datasets/jobs_eval_v2.jsonl"
+    run_name="test_one_run_function"
+    run_id=run_one_experiment(model,dataset_path,prompt_path,run_name)
 
 
 if __name__ == "__main__":
