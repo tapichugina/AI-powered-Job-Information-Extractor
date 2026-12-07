@@ -61,7 +61,7 @@ def evaluate_prediction(prediction: dict, expected: dict) -> dict:
 
 
 
-def evaluate_dataset(dataset: list[dict],model) -> list[dict]:
+def evaluate_dataset(dataset: list[dict],model,reasoning_effort=None) -> list[dict]:
 
     results = []
 
@@ -70,7 +70,7 @@ def evaluate_dataset(dataset: list[dict],model) -> list[dict]:
         start = time.perf_counter()
 
         try:
-            result = extract_job_information(example["inputs"]["text"],model)
+            result = extract_job_information(example["inputs"]["text"],model,reasoning_effort=reasoning_effort)
             prediction = result.model_dump()
 
 
@@ -143,7 +143,7 @@ def save_results(results: list[dict], summary: dict, path: str | Path) -> None:
             ensure_ascii=False
         )
 
-def run_one_experiment(model,dataset_path,prompt_path,run_name, benchmark_id=None):
+def run_one_experiment(model,dataset_path,prompt_path,run_name, benchmark_id=None, reasoning_effort=None):
     dataset = load_dataset(dataset_path)
 
     
@@ -159,13 +159,14 @@ def run_one_experiment(model,dataset_path,prompt_path,run_name, benchmark_id=Non
         # 1. Log experiment configuration
         mlflow.log_params({
             "model": model,
+            "reasoning_effort": (reasoning_effort if reasoning_effort is not None else "not_applicable"),
             "prompt_version":Path(prompt_path).name,
             "dataset_version":Path(dataset_path).name,
             "dataset_size": len(dataset),
             })
     
         # 2. Execute evaluation
-        results = evaluate_dataset(dataset,model)
+        results = evaluate_dataset(dataset,model,reasoning_effort)
     
         # 3. Aggregate metrics
         summary = aggregate_metrics(results)

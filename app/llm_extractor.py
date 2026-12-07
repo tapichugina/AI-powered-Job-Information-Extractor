@@ -15,11 +15,11 @@ client = OpenAI(
 )
 
 @mlflow.trace
-def extract_job_information(vacancy,model=settings.openai_model):
+def extract_job_information(vacancy,model=settings.openai_model,reasoning_effort=None):
 
-    response = client.responses.parse(
-        model=model,
-        input=[
+    request_params = {
+        "model": model,
+        "input": [
             {
                 "role": "system",
                 "content": system_prompt
@@ -29,7 +29,13 @@ def extract_job_information(vacancy,model=settings.openai_model):
                 "content": vacancy,
             }
         ],
-        text_format=Job_Information
-    )
+        "text_format": Job_Information
+    }
+
+    if reasoning_effort is not None:
+        request_params["reasoning"] = {"effort": reasoning_effort}
+
+    response = client.responses.parse(**request_params)
+
 
     return response.output_parsed

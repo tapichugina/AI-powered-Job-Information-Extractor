@@ -4,10 +4,27 @@ from datetime import datetime, timezone
 import json
 
 
-MODELS = [
-    "gpt-4.1-mini",
-    "gpt-5.4-mini",
-    "gpt-6-luna"
+CONFIGURATIONS = [
+    {
+        "model": "gpt-4.1-mini",
+        "reasoning_effort": None
+    },
+    {
+        "model": "gpt-6-luna",
+        "reasoning_effort": "none"
+    },
+    {
+        "model": "gpt-6-luna",
+        "reasoning_effort": "low"
+    },
+    {
+        "model": "gpt-6-luna",
+        "reasoning_effort": "medium"
+    },
+    {
+        "model": "gpt-6-luna",
+        "reasoning_effort": "high"
+    }
 ]
 
 DATASET_PATH = (
