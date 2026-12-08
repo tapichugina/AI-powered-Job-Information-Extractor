@@ -14,13 +14,19 @@ class Settings(BaseSettings):
 
     # OpenAI settings
     openai_api_key: SecretStr
-    openai_model: str = "gpt-4.1-mini"
+    openai_model: str 
+    openai_reasoning_effort: str | None = None
     openai_timeout: float = Field(default=30.0, gt=0)
     openai_max_retries: int = Field(default=2, ge=0)
 
+
+
     # MLflow settings
-    mlflow_tracking_uri: str = "http://127.0.0.1:5000"
-    mlflow_experiment_name: str = "job-information-extraction"
+    mlflow_tracking_uri: str
+    mlflow_experiment_name: str
+
+    # Promt
+    prompt_uri: str
 
     # Configuration
     model_config = SettingsConfigDict(

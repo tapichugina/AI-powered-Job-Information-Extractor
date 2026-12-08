@@ -23,16 +23,30 @@ LLMs are particularly suitable for this task because they can understand semanti
 
 ## Current MVP
 
-The current implementation focuses on extracting general information from job advertisements.
+The extraction response contains all ten fields. Source information that is absent is represented by `null` for nullable scalar fields and `[]` for list fields.
 
-| Field | Description |
-| --- | --- |
-| `job_title` | Original job title |
-| `vacancy_language` | Language of the job advertisement |
-| `company` | Employer name |
-| `location` | List of job locations |
-| `work_mode` | Remote, hybrid, or on-site |
-| `salary` | Explicitly stated salary information |
+| Field | Type | Description |
+| --- | --- | --- |
+| `job_title` | String or null | Full original job title, including qualifiers such as `(m/w/d)` |
+| `vacancy_language` | String | `de` for German, `en` for English, or `de-en` if neither language dominates |
+| `company` | String or null | Explicitly stated employer name |
+| `location` | Array of strings | Job locations in source order |
+| `work_mode` | Array of strings | Explicitly stated work arrangements, such as remote, hybrid, or on-site |
+| `employment_type` | Array of strings | Explicitly stated employment types |
+| `salary_min_amount` | Number or null | Lower bound of the stated salary |
+| `salary_max_amount` | Number or null | Upper bound of the stated salary |
+| `salary_currency` | String or null | Stated currency as an ISO 4217 code, such as `EUR` |
+| `salary_period` | String or null | Stated pay period, one of `year`, `month`, `hour`, `week`, or `day` |
+
+### Extraction rules
+
+The [v2 extraction prompt](prompts/prompts_v2.py) uses only the supplied advertisement and returns a single JSON object with the fields above. It copies the full original title and uses `de-en` for bilingual postings with no clear primary language.
+
+- **Locations.** List distinct locations in source order. Keep a region, country, or qualifier with its associated city. For example, `Bochum, North Rhine-Westphalia, Germany` stays one entry, while `Dresden, Leipzig` becomes `["Dresden", "Leipzig"]`. `Heidelberg / Mannheim (bei Ludwigshafen)` becomes `["Heidelberg", "Mannheim (bei Ludwigshafen)"]`.
+- **Work mode.** Include every supported arrangement from `remote`, `hybrid`, and `on-site`. `Homeoffice möglich` yields `["on-site", "hybrid"]`, and `100% Homeoffice` yields `["remote"]`. Explicit `hybrid` yields `["hybrid"]`, and `vor Ort` yields `["on-site"]`.
+- **Employment type.** Map `Vollzeit` or `full-time` to `full-time` and `Teilzeit` or `part-time` to `part-time`. If both are listed, return `["full-time", "part-time"]`. Labels such as `Minijob`, `Werkstudent`, and `Praktikum` yield `[]` unless the posting also states full-time or part-time.
+- **Salary amounts.** Return JSON numbers using the posting's German or English number conventions. Both `66.000` and `66,000` represent `66000` in the respective conventions. A fixed salary fills both amount fields. `Up to` or `bis zu` fills only the maximum, and `starting from` or `ab` fills only the minimum.
+- **Salary currency and period.** Use an ISO 4217 code for the stated currency. An absent or ambiguous currency is `null`. Map the stated pay period to its corresponding value, such as `pro Jahr` to `year` and `Stundenlohn` to `hour`, without converting the amount. An unstated period is `null`. If no salary is stated, all four salary fields are `null`.
 
 ## System Architecture
 
@@ -106,7 +120,7 @@ Example request:
 
 ```json
 {
-    "text": "We are looking for a Data Engineer in Kiel."
+    "text": "Data Engineer (m/w/d) gesucht. Arbeitsorte: Dresden, Leipzig. Vollzeit. Homeoffice möglich. Gehalt: bis zu 66.000 EUR pro Jahr."
 }
 ```
 
@@ -114,12 +128,16 @@ Example response:
 
 ```json
 {
-    "job_title": "Data Engineer",
-    "vacancy_language": "en",
+    "job_title": "Data Engineer (m/w/d)",
+    "vacancy_language": "de",
     "company": null,
-    "location": ["Kiel"],
-    "work_mode": null,
-    "salary": null
+    "location": ["Dresden", "Leipzig"],
+    "work_mode": ["on-site", "hybrid"],
+    "employment_type": ["full-time"],
+    "salary_min_amount": null,
+    "salary_max_amount": 66000,
+    "salary_currency": "EUR",
+    "salary_period": "year"
 }
 ```
 
@@ -166,8 +184,10 @@ poetry run python -m pytest -v
 
 The evaluation pipeline uses deterministic, field-specific metrics to compare LLM predictions against manually annotated ground-truth data.
 
-- **Exact match:** Used for `vacancy_language`. The predicted value must exactly match the expected value.
-- **Normalized match:** Used for `job_title`, `company`, and `salary`. Values are compared after whitespace normalization to avoid penalizing insignificant formatting differences.
+- **Exact match:** Used for `vacancy_language` and each salary field. Overall salary accuracy requires all four salary fields to match.
+- **Normalized match:** Used for `job_title` and `company`. Values are compared after whitespace normalization to avoid penalizing insignificant formatting differences.
 - **Set-based metrics (Precision, Recall, F1):** Used for `location`, `work_mode`, and `employment_type`. These metrics measure extraction correctness and completeness, allow partial matches, and ignore element order.
 - **Success rate:** Measures the proportion of successfully extracted and evaluated examples.
 - **Mean latency:** Measures the average processing time per example.
+
+See the [experiments report](evaluation/results/experiments_report.md) for baseline results, error analysis, model comparisons, and the reasoning-effort benchmark.

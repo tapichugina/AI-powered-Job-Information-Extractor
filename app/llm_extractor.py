@@ -2,7 +2,6 @@ from openai import OpenAI
 
 from app.config import get_settings
 from app.schemas import Job_Information, JobRequest
-from app.prompts_v2 import system_prompt
 import mlflow
 
 
@@ -15,7 +14,12 @@ client = OpenAI(
 )
 
 @mlflow.trace
-def extract_job_information(vacancy,model=settings.openai_model,reasoning_effort=None):
+def extract_job_information(
+        vacancy,
+        prompt_uri=settings.prompt_uri,
+        model=settings.openai_model,
+        reasoning_effort=settings.openai_reasoning_effort
+    ):
 
     request_params = {
         "model": model,

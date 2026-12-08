@@ -14,7 +14,8 @@ dependencies = [
     "pydantic-settings (>=2.16.3,<3.0.0)",
     "gradio (>=6.32.0,<7.0.0)",
     "pandas (>=3.1.2,<4.0.0)",
-    "matplotlib (>=3.11.2,<4.0.0)"
+    "matplotlib (>=3.11.2,<4.0.0)",
+    "mlflow (>=3.18.0,<4.0.0)"
 ]
 [tool.poetry]
 package-mode = false

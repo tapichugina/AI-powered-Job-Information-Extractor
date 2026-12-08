@@ -1,5 +1,5 @@
 from evaluation.dataset import load_dataset
-from evaluation.metrics import exact_match, normalized_exact_match, list_metrics
+from evaluation.metrics import exact_match, normalized_exact_match, list_metrics,evaluate_prediction
 from evaluation.operational_metrics import evaluate_operational_metrics
 from app.llm_extractor import extract_job_information
 import json
@@ -19,49 +19,15 @@ SALARY_FIELDS = [
 
 settings = get_settings()
 
-def evaluate_prediction(prediction: dict, expected: dict) -> dict:
-    scores = {
-        "job_title_accuracy": normalized_exact_match(
-            prediction["job_title"],
-            expected["job_title"]
-        ),
-        "vacancy_language_accuracy": exact_match(
-            prediction["vacancy_language"],
-            expected["vacancy_language"]
-        ),
-        "company_accuracy": normalized_exact_match(
-            prediction["company"],
-            expected["company"]
-        )
-    }
-
-    # Evaluate list fields
-    for field in ["location", "work_mode", "employment_type"]:
-        metrics = list_metrics(prediction[field], expected[field])
-
-        for metric_name, value in metrics.items():
-            scores[f"{field}_{metric_name}"] = value
-
-    # Evaluate individual salary fields
-    for field in SALARY_FIELDS:
-        scores[f"{field}_accuracy"] = exact_match(
-            prediction[field],
-            expected[field]
-        )
-
-    # Evaluate overall salary correctness
-    scores["salary_accuracy"] = float(
-        all(
-            scores[f"{field}_accuracy"] == 1.0
-            for field in SALARY_FIELDS
-        )
-    )
-
-    return scores
 
 
 
-def evaluate_dataset(dataset: list[dict],model,reasoning_effort=None) -> list[dict]:
+
+def evaluate_dataset(
+        dataset: list[dict],
+        model,
+        system_prompt,
+        reasoning_effort=None) -> list[dict]:
 
     results = []
 
@@ -70,7 +36,7 @@ def evaluate_dataset(dataset: list[dict],model,reasoning_effort=None) -> list[di
         start = time.perf_counter()
 
         try:
-            result = extract_job_information(example["inputs"]["text"],model,reasoning_effort=reasoning_effort)
+            result = extract_job_information(example["inputs"]["text"],system_prompt,model,reasoning_effort=reasoning_effort)
             prediction = result.model_dump()
 
 
@@ -143,9 +109,17 @@ def save_results(results: list[dict], summary: dict, path: str | Path) -> None:
             ensure_ascii=False
         )
 
-def run_one_experiment(model,dataset_path,prompt_path,run_name, benchmark_id=None, reasoning_effort=None):
-    dataset = load_dataset(dataset_path)
+def run_one_experiment(
+        model,
+        dataset_path,
+        prompt_uri,
+        run_name,
+        benchmark_id=None,
+        reasoning_effort=None):
 
+    
+    dataset = load_dataset(dataset_path)
+    
     
     mlflow.set_tracking_uri(settings.mlflow_tracking_uri)
     mlflow.set_experiment(settings.mlflow_experiment_name)
@@ -153,20 +127,27 @@ def run_one_experiment(model,dataset_path,prompt_path,run_name, benchmark_id=Non
     mlflow.openai.autolog()
     
     with mlflow.start_run(run_name=run_name):
+        
+        prompt = mlflow.genai.load_prompt(prompt_uri)
+        system_prompt = prompt.template
+        
         if benchmark_id is not None:
             mlflow.set_tag("benchmark_id", benchmark_id)
     
         # 1. Log experiment configuration
         mlflow.log_params({
             "model": model,
+            "prompt_name": prompt.name,
+            "prompt_registry_version": prompt.version,
+            "prompt_uri": (f"prompts:/{prompt.name}/{prompt.version}"),
             "reasoning_effort": (reasoning_effort if reasoning_effort is not None else "not_applicable"),
-            "prompt_version":Path(prompt_path).name,
+            "prompt_version":Path(prompt_uri).name,
             "dataset_version":Path(dataset_path).name,
             "dataset_size": len(dataset),
             })
     
         # 2. Execute evaluation
-        results = evaluate_dataset(dataset,model,reasoning_effort)
+        results = evaluate_dataset(dataset,model,system_prompt,reasoning_effort)
     
         # 3. Aggregate metrics
         summary = aggregate_metrics(results)
@@ -193,26 +174,19 @@ def run_one_experiment(model,dataset_path,prompt_path,run_name, benchmark_id=Non
                 artifact_path="dataset"
             )
     
-        # 7. Log used prompt
-        mlflow.log_artifact(
-                prompt_path,
-                artifact_path="prompt"
-            )
-    
-    
-        # 8. Ensure pending traces are exported
+        # 7. Ensure pending traces are exported
         mlflow.flush_trace_async_logging()
         run_id = mlflow.active_run().info.run_id
     
-        # 9. Evaluate operational metrics
+        # 8. Evaluate operational metrics
         operational_metrics, records = (
                 evaluate_operational_metrics(run_id)
             )
     
-        # 10. Log operational metrics
+        # 9. Log operational metrics
         mlflow.log_metrics(operational_metrics)
     
-        # 11. Log detailed operational report
+        # 10. Log detailed operational report
         mlflow.log_text(
                 records.to_json(orient="records", indent=2),
                 "evaluation/operational_report.json"
@@ -229,10 +203,10 @@ def run_one_experiment(model,dataset_path,prompt_path,run_name, benchmark_id=Non
 
 def main():
     model="gpt-4.1-mini"
-    prompt_path="app/prompts_v3.py"
+    prompt_uri="prompts:/job-information-extraction/2"
     dataset_path="evaluation/datasets/jobs_eval_v2.jsonl"
-    run_name="test_one_run_function"
-    run_id=run_one_experiment(model,dataset_path,prompt_path,run_name)
+    run_name="test_prompt_logging"
+    run_id=run_one_experiment(model,dataset_path,prompt_uri,run_name)
 
 
 if __name__ == "__main__":
