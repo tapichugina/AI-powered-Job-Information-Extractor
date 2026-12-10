@@ -16,10 +16,12 @@ client = OpenAI(
 @mlflow.trace
 def extract_job_information(
         vacancy,
-        prompt_uri=settings.prompt_uri,
+        prompt_uri=settings.promt_uri,
         model=settings.openai_model,
         reasoning_effort=settings.openai_reasoning_effort
     ):
+
+    
 
     request_params = {
         "model": model,

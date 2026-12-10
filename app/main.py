@@ -76,7 +76,8 @@ def extract_job(request: JobRequest):
                 status_code=502,
                 detail="LLM did not return structured output."
             )
-        
+    
+    
         return Job_Information.model_validate(result)
 
     except APITimeoutError:
