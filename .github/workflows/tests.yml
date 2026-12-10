@@ -20,4 +20,10 @@ jobs:
       - name: Install dependencies
         run: poetry install --no-interaction
       - name: Run tests
+        env:
+          OPENAI_API_KEY: test-key
+          OPENAI_MODEL: model
+          MLFLOW_TRACKING_URI: uri
+          MLFLOW_EXPERIMENT_NAME: tests
+          PROMPT_URI: prompts
         run: poetry run python -m pytest
