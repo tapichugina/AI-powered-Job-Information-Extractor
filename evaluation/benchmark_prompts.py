@@ -9,7 +9,7 @@ CONFIGURATION={
         "reasoning_effort": "none"
     }
 DATASET_PATH = (
-    "evaluation/datasets/jobs_eval_v2.jsonl"
+    "evaluation/datasets/development/v2.0.0/develompment_dataset.jsonl"
 )
 PROMPTS_URI=[
     "prompts:/job-information-extraction/1",

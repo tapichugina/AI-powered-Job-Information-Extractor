@@ -1,0 +1,132 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "job_title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Full original job title, including qualifiers such as (m/w/d).",
+      "title": "Job Title"
+    },
+    "vacancy_language": {
+      "description": "Primary language of the ad. Use de-en if neither language dominates.",
+      "enum": [
+        "de",
+        "en",
+        "de-en"
+      ],
+      "title": "Vacancy Language",
+      "type": "string"
+    },
+    "company": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Explicitly stated employer name. Use null if absent.",
+      "title": "Company"
+    },
+    "location": {
+      "description": "Job locations in source order. Use an empty list if absent.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Location",
+      "type": "array"
+    },
+    "work_mode": {
+      "description": "Explicitly supported work arrangement .Use an empty list if absent.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Work Mode",
+      "type": "array"
+    },
+    "employment_type": {
+      "description": "Explicitly supported employment type.Use an empty list if absent.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Employment Type",
+      "type": "array"
+    },
+    "salary_min_amount": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Lower bound of the stated salary range.For a fixed salary, use the stated amount. Use null if no lower bound is stated.",
+      "title": "Salary Min Amount"
+    },
+    "salary_max_amount": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Upper bound of the stated salary range. For a fixed salary, use the stated amount. Use null if no upper bound is stated.",
+      "title": "Salary Max Amount"
+    },
+    "salary_currency": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Explicitly stated salary currency as an ISO 4217 code, such as EUR, USD or GBP. Use null if absent.",
+      "title": "Salary Currency"
+    },
+    "salary_period": {
+      "anyOf": [
+        {
+          "enum": [
+            "year",
+            "month",
+            "hour",
+            "week",
+            "day"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Explicitly stated salary payment period. Do not infer or convert the payment period. Use null if absent.",
+      "title": "Salary Period"
+    }
+  },
+  "required": [
+    "job_title",
+    "vacancy_language",
+    "company",
+    "location",
+    "work_mode",
+    "employment_type",
+    "salary_min_amount",
+    "salary_max_amount",
+    "salary_currency",
+    "salary_period"
+  ],
+  "title": "Job_Information",
+  "type": "object"
+}

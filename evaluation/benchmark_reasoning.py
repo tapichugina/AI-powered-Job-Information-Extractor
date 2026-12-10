@@ -28,7 +28,7 @@ CONFIGURATIONS = [
 ]
 
 DATASET_PATH = (
-    "evaluation/datasets/jobs_eval_v2.jsonl"
+    "evaluation/datasets/development/v2.0.0/develompment_dataset.jsonl"
 )
 
 PROMPT_PATH=("app/prompts_v3.py")

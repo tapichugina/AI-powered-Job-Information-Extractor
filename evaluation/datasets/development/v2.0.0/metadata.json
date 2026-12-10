@@ -1,0 +1,9 @@
+{
+    "dataset_name": "development_dataset.jsonl",
+    "version": "2.0.0",
+    "schema_version": "2.0.0",
+    "parent_version": "1.0.0",
+    "num_examples": 14,
+    "description": "Replaced the unstructured salary field with four structured fields: salary_min_amount, salary_max_amount, salary_currency, and salary_period.",
+    "annotation_method": "Manual annotation with AI-assisted verification"
+}

@@ -1,0 +1,9 @@
+{
+    "dataset_name": "development_dataset.jsonl",
+    "version": "1.1.0",
+    "schema_version": "1.0.0",
+    "parent_version": "",
+    "num_examples": 14,
+    "description": "Initial dataset",
+    "annotation_method": "manual+AI check"
+}

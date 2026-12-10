@@ -1,0 +1,64 @@
+{
+  "title": "Job_Information",
+  "description": "General information extracted from one advertisement.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "job_title": {
+      "description": "Full original job title, including qualifiers such as (m/w/d).",
+      "anyOf": [
+        {"type": "string"},
+        {"type": "null"}
+      ]
+    },
+    "vacancy_language": {
+      "description": "Primary language of the ad. Use de-en if neither language dominates.",
+      "type": "string",
+      "enum": ["de", "en", "de-en"]
+    },
+    "company": {
+      "description": "Explicitly stated employer name. Use null if absent.",
+      "anyOf": [
+        {"type": "string"},
+        {"type": "null"}
+      ]
+    },
+    "location": {
+      "description": "Job locations in source order. Use an empty list if absent.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "work_mode": {
+      "description": "Explicitly supported work arrangement. Use an empty list if absent.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "employment_type": {
+      "description": "Explicitly supported employment type. Use an empty list if absent.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "salary": {
+      "description": "State salary of the vacancy.",
+      "anyOf": [
+        {"type": "string"},
+        {"type": "null"}
+      ]
+    }
+  },
+  "required": [
+    "job_title",
+    "vacancy_language",
+    "company",
+    "location",
+    "work_mode",
+    "employment_type",
+    "salary"
+  ]
+}
